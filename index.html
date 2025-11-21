@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Well Soon Puchku</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffcccc, #ffe6e6);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .page {
+            display: none;
+            padding: 50px;
+            min-height: 100vh;
+        }
+        .page.active {
+            display: block;
+        }
+        h1 {
+            font-size: 3em;
+            color: #ff69b4;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .message {
+            font-size: 1.5em;
+            margin: 20px 0;
+        }
+        button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 10px;
+        }
+        button:hover {
+            background: #ff1493;
+        }
+        .romantic {
+            background: linear-gradient(to bottom, #ffe6f7, #ffb3d9);
+        }
+        .romantic h2 {
+            font-size: 2.5em;
+            color: #d5007a;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .emoji-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .emoji {
+            position: absolute;
+            font-size: 3em;
+            animation: fly 5s ease-in-out infinite;
+        }
+        @keyframes fly {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            25% { transform: translate(200px, -100px) rotate(90deg) scale(1.2); }
+            50% { transform: translate(-150px, 150px) rotate(180deg) scale(0.8); }
+            75% { transform: translate(100px, -200px) rotate(270deg) scale(1.1); }
+            100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+        }
+        .kiss {
+            color: #ff1493;
+        }
+        .cry {
+            color: #1e90ff;
+        }
+    </style>
+</head>
+<body>
+    <div id="page1" class="page active">
+        <h1>GET WELL SOON PUCHKU</h1>
+        <div class="message">CLICK OK TO GET A SURPRISE</div>
+        <button onclick="nextPage()">OK</button>
+    </div>
+
+    <div id="page2" class="page romantic">
+        <h2>CHUMPU CHAI ?</h2>
+        <button onclick="showEmojis('kiss')">YES</button>
+        <button onclick="showEmojis('cry')">NO</button>
+        <div id="emoji-container" class="emoji-container"></div>
+    </div>
+
+    <script>
+        function nextPage() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+        }
+
+        function showEmojis(type) {
+            const container = document.getElementById('emoji-container');
+            container.innerHTML = '';
+            const emoji = type === 'kiss' ? '😘' : '😭';
+            const className = type === 'kiss' ? 'kiss' : 'cry';
+            for (let i = 0; i < 30; i++) {
+                const emojiElement = document.createElement('div');
+                emojiElement.className = `emoji ${className}`;
+                emojiElement.textContent = emoji;
+                emojiElement.style.left = Math.random() * 80 + 10 + '%';
+                emojiElement.style.top = Math.random() * 80 + 10 + '%';
+                emojiElement.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(emojiElement);
+            }
+        }
+    </script>
+</body>
+</html>
